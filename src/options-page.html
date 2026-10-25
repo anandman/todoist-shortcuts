@@ -19,6 +19,21 @@
     </p>
     <h2>Settings</h2>
     <p>
+      <label for="selection-prefix"><b>Selection and bulk shortcut prefix:</b></label>
+      <select id="selection-prefix" aria-describedby="selection-prefix-description">
+        <option value="*">* (default)</option>
+        <option value=",">, (comma)</option>
+        <option value=";">; (semicolon)</option>
+      </select>
+    </p>
+    <p id="selection-prefix-description">
+      Replaces the first key in all <code>*</code> sequences, including
+      selection, collapse/expand, bulk reschedule and bulk move.
+      For example, choosing comma changes <code>* a</code> to <code>, a</code>.
+      Press the prefix and then the next key; do not hold them together.
+      The shortcut guide shows the default <code>*</code> prefix.
+    </p>
+    <p>
       Mouse hover behavior:
     </p>
     <p class="option">

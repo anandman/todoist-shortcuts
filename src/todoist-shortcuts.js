@@ -688,6 +688,12 @@
     return result;
   }
 
+  function getSelectionPrefixOption() {
+    const result = options['selection-prefix'];
+    // Also validate here for hosts that inject options without common.js.
+    return ['*', ',', ';'].includes(result) ? result : '*';
+  }
+
   /*****************************************************************************
    * Action combiners
    */
@@ -1935,8 +1941,17 @@
     const iframe = element('iframe');
     iframe.setAttribute('src', 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5jkiI07g9XoeORQrOQUlAwY4uqJkBDkm-zMUK4WuaFvca0BJ0wPKEM5dw6RgKtcSN33PsZPKiN4G4/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false');
     iframe.setAttribute('scrolling', 'no');
+    const prefix = getSelectionPrefixOption();
+    const prefixHelp = element('p', '', text(
+        'Selection and bulk shortcuts use the prefix "' + prefix + '". ' +
+        'For example: ' + prefix + ' a (select all), ' +
+        prefix + ' n (deselect all), ' + prefix + ' t (bulk reschedule), ' +
+        prefix + ' v (bulk move). Press the two keys in sequence. ' +
+        'In the guide below, replace the default "*" prefix with "' +
+        prefix + '". Explicit per-action overrides in the active list ' +
+        'below take precedence over these examples.'));
     const container = div(TODOIST_SHORTCUTS_HELP_CONTAINER, iframe);
-    const modal = createModal(div('', header, linksList,
+    const modal = createModal(div('', header, linksList, prefixHelp,
         createActiveBindingsHelp(), container));
     modal.classList.add(TODOIST_SHORTCUTS_HELP);
     modal.style.display = 'none';

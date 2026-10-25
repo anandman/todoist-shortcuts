@@ -326,6 +326,13 @@ tasks](https://github.com/mgsloan/todoist-shortcuts/issues/23)
 
 # How to customize keyboard shortcuts
 
+The **Selection and bulk shortcut prefix** option changes the `*` family to
+comma (`,`) or semicolon (`;`) when `*` is awkward on your keyboard. For example,
+comma changes `* a` to `, a` and `* t` to `, t`. This applies to all selection,
+priority-selection, collapse/expand and bulk entry shortcuts and their aliases.
+The default is `*`. The prefix autosaves; reload Todoist tabs after changing it.
+Explicit per-action overrides below take precedence over the prefix.
+
 Open the extension's **Options** page to customize shortcuts without editing
 source files. Shortcuts are grouped by mode: Task list, Schedule, Bulk reschedule,
 Task details and Menu navigation. The same key may have a different action in

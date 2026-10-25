@@ -224,6 +224,47 @@ describe('shortcut editor and runtime', () => {
     } finally { await page.close(); }
   });
 
+  it('combined prefix changes defaults and retains explicit overrides',
+      async () => {
+        const page = await optionsPage({
+          'selection-prefix': '*',
+          'keybindings': {default: {'deselect-all': ['; n']}},
+        });
+        try {
+          await page.select('#selection-prefix', ',');
+          await page.waitForFunction(async () => {
+            const values = await chrome.storage.sync.get('options');
+            return JSON.parse(values.options)['selection-prefix'] === ',';
+          });
+          assert.equal(await page.$eval(selector('select-all'),
+              (el) => el.value), ', a');
+          assert.equal(await page.$eval(selector('deselect-all'),
+              (el) => el.value), '; n');
+          assert.deepEqual((await saved(page)).keybindings,
+              {default: {'deselect-all': ['; n']}});
+        } finally { await page.close(); }
+      });
+
+  it('combined runtime applies explicit overrides after prefix expansion',
+      async () => {
+        const page = await localPage({
+          'selection-prefix': ',',
+          'keybindings': {default: {'deselect-all': ['; n']}},
+        });
+        try {
+          for (const key of [';', 'n']) await page.keyboard.press(key);
+          assert.equal(await page.evaluate(() => window.bodyClicks), 1);
+          for (const key of [',', 'n']) await page.keyboard.press(key);
+          assert.equal(await page.evaluate(() => window.bodyClicks), 1);
+          await page.keyboard.press('?');
+          await page.waitForSelector('.ts-active-bindings');
+          const help = await page.$eval('.ts-active-bindings',
+              (el) => el.textContent);
+          assert.ok(help.includes(', a'));
+          assert.ok(help.includes('; n'));
+        } finally { await page.close(); }
+      });
+
   it('dispatches aliases, removes old keys, and protects typing', async () => {
     const page = await localPage({
       keybindings: {default: {'deselect-all': ['; n', '; x']}},

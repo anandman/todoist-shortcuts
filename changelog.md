@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* Adds an option to use comma (`,`) or semicolon (`;`) instead of `*` for
+  selection, collapse/expand and bulk shortcuts, for keyboards where `*` is
+  awkward to type. The default is unchanged. Addresses part of [#99][].
+
 * Adds a shortcut editor with per-mode keybindings, multiple alternatives,
   disabled actions, reset controls and conflict checks. The help window shows
   your active shortcuts. Escape and specialized picker/navigation controls
